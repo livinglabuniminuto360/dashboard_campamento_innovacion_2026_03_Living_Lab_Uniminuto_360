@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campamento de Innovación · Living Lab UNIMINUTO</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4A017;
+    --gold-light: #F5C842;
+    --amber: #E8871A;
+    --purple: #6B1FA8;
+    --purple-dark: #3D0D6E;
+    --purple-mid: #8B35CC;
+    --cream: #FAF6EE;
+    --dark: #1A1208;
+    --charcoal: #2C2416;
+    --text: #3A2E1A;
+    --muted: #7A6A50;
+    --white: #FFFFFF;
+    --radius: 12px;
+    --shadow: 0 4px 24px rgba(26,18,8,0.13);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--dark);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header-stripe {
+    background: var(--gold);
+    height: 5px;
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 28px 48px;
+  }
+  .logo-camp {
+    width: 64px; height: 64px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 4px rgba(212,160,23,0.25);
+  }
+  .header-text h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.6rem;
+    color: var(--gold-light);
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+  .header-text p {
+    color: rgba(255,255,255,0.55);
+    font-size: 0.82rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    font-family: 'Space Mono', monospace;
+  }
+  .enoll-badge {
+    margin-left: auto;
+    display: flex; flex-direction: column; align-items: flex-end;
+    gap: 4px;
+  }
+  .badge-pill {
+    background: var(--purple);
+    color: #fff;
+    font-size: 0.68rem;
+    font-family: 'Space Mono', monospace;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .badge-pill.gold { background: var(--gold); color: var(--dark); }
+
+  /* ── NAV TABS ── */
+  nav {
+    background: var(--charcoal);
+    display: flex;
+    gap: 2px;
+    padding: 0 48px;
+    border-bottom: 3px solid var(--gold);
+  }
+  nav button {
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.5);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 14px 22px;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.2s;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  nav button.active {
+    color: var(--gold-light);
+  }
+  nav button.active::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+  }
+  nav button:hover:not(.active) { color: #fff; }
+
+  /* ── MAIN CONTENT ── */
+  main { padding: 40px 48px; max-width: 1300px; margin: 0 auto; }
+
+  .section { display: none; animation: fadeIn 0.35s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── CARDS & GRID ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+  .card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(212,160,23,0.12);
+  }
+  .card-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(212,160,23,0.2);
+  }
+  .card-icon {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .card-icon.gold { background: rgba(212,160,23,0.15); }
+  .card-icon.purple { background: rgba(107,31,168,0.12); }
+  .card-icon.amber { background: rgba(232,135,26,0.12); }
+  .card-title { font-weight: 600; font-size: 0.95rem; color: var(--text); }
+  .card-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+  /* ── FORMS ── */
+  .form-group { margin-bottom: 18px; }
+  label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
+  input, select, textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid rgba(212,160,23,0.25);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: var(--cream);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212,160,23,0.12);
+  }
+  textarea { resize: vertical; min-height: 90px; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 24px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .btn-gold { background: var(--gold); color: var(--dark); }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(212,160,23,0.4); }
+  .btn-purple { background: var(--purple); color: #fff; }
+  .btn-purple:hover { background: var(--purple-mid); transform: translateY(-1px); }
+  .btn-outline { background: transparent; border: 1.5px solid var(--gold); color: var(--gold); }
+  .btn-outline:hover { background: rgba(212,160,23,0.08); }
+  .btn-sm { padding: 7px 16px; font-size: 0.8rem; }
+
+  /* ── EXPEDITIONS PIPELINE ── */
+  .expeditions-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    background: #fff;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(212,160,23,0.15);
+    margin-bottom: 32px;
+  }
+  .exp-col {
+    padding: 24px 20px;
+    border-right: 1px solid rgba(212,160,23,0.15);
+    position: relative;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .exp-col:last-child { border-right: none; }
+  .exp-col:hover { background: rgba(212,160,23,0.04); }
+  .exp-col.active { background: rgba(212,160,23,0.08); }
+  .exp-col.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+  }
+  .exp-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .exp-name {
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--text);
+    margin-top: 4px;
+  }
+  .exp-territory {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .exp-icon { font-size: 22px; margin-bottom: 8px; }
+  .progress-mini {
+    margin-top: 12px;
+    height: 4px;
+    background: rgba(212,160,23,0.15);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: width 0.6s ease;
+  }
+  .exp-count {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 6px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* ── STATS ROW ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .stat-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(212,160,23,0.1);
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.73rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-top: 4px;
+  }
+
+  /* ── BITÁCORA ── */
+  .bitacora-phases {
+    display: flex;
+    gap: 0;
+    margin-bottom: 28px;
+    background: #fff;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(212,160,23,0.15);
+  }
+  .phase-tab {
+    flex: 1;
+    padding: 16px 12px;
+    text-align: center;
+    cursor: pointer;
+    border-right: 1px solid rgba(212,160,23,0.12);
+    transition: background 0.2s;
+    position: relative;
+  }
+  .phase-tab:last-child { border-right: none; }
+  .phase-tab.active { background: var(--gold); }
+  .phase-tab.active .phase-tab-name { color: var(--dark); }
+  .phase-tab.active .phase-tab-icon { color: var(--dark); }
+  .phase-tab:hover:not(.active) { background: rgba(212,160,23,0.06); }
+  .phase-tab-icon { font-size: 20px; margin-bottom: 4px; }
+  .phase-tab-name { font-size: 0.78rem; font-weight: 600; color: var(--text); text-transform: uppercase; letter-spacing: 0.5px; }
+  .phase-tab-enoll { font-size: 0.65rem; color: var(--muted); font-family: 'Space Mono', monospace; margin-top: 2px; }
+  .phase-tab.active .phase-tab-enoll { color: rgba(26,18,8,0.6); }
+
+  .bitacora-form {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(212,160,23,0.12);
+  }
+
+  .phase-desc-box {
+    background: linear-gradient(135deg, rgba(107,31,168,0.07), rgba(212,160,23,0.07));
+    border: 1px solid rgba(107,31,168,0.18);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+  }
+  .phase-desc-box h3 { font-size: 0.88rem; font-weight: 700; color: var(--purple); margin-bottom: 6px; }
+  .phase-desc-box p { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+
+  .enoll-indicator {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .enoll-tag {
+    background: rgba(107,31,168,0.1);
+    color: var(--purple);
+    border: 1px solid rgba(107,31,168,0.2);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--text);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .section-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 28px; }
+
+  /* ── TABLE ── */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th {
+    background: var(--dark);
+    color: var(--gold-light);
+    padding: 12px 16px;
+    text-align: left;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  td { padding: 12px 16px; border-bottom: 1px solid rgba(212,160,23,0.1); color: var(--text); }
+  tr:hover td { background: rgba(212,160,23,0.03); }
+
+  /* ── PHASE PILLS ── */
+  .phase-pill {
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    font-family: 'Space Mono', monospace;
+  }
+  .pill-empatia { background: rgba(212,160,23,0.15); color: #A07010; }
+  .pill-ideacion { background: rgba(107,31,168,0.12); color: var(--purple); }
+  .pill-prototipado { background: rgba(232,135,26,0.15); color: #B05010; }
+  .pill-implementacion { background: rgba(26,180,80,0.12); color: #107040; }
+
+  /* ── ACCORDION ── */
+  .accordion { margin-bottom: 12px; }
+  .accordion-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px;
+    background: var(--cream);
+    border: 1px solid rgba(212,160,23,0.2);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: background 0.2s;
+  }
+  .accordion-head:hover { background: rgba(212,160,23,0.08); }
+  .accordion-body {
+    display: none;
+    padding: 16px 18px;
+    background: #fff;
+    border: 1px solid rgba(212,160,23,0.15);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .accordion.open .accordion-body { display: block; }
+  .accordion.open .accordion-head { border-radius: 8px 8px 0 0; background: rgba(212,160,23,0.1); }
+  .acc-arrow { transition: transform 0.2s; font-size: 12px; }
+  .accordion.open .acc-arrow { transform: rotate(180deg); }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px; top: 0; bottom: 0;
+    width: 2px;
+    background: rgba(212,160,23,0.25);
+  }
+  .timeline-item {
+    position: relative;
+    padding-bottom: 24px;
+  }
+  .timeline-dot {
+    position: absolute;
+    left: -27px;
+    top: 4px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+  .timeline-date {
+    font-size: 0.72rem;
+    font-family: 'Space Mono', monospace;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .timeline-text { font-size: 0.87rem; color: var(--text); line-height: 1.55; }
+
+  /* ── ALERT / NOTICE ── */
+  .notice {
+    background: rgba(107,31,168,0.07);
+    border-left: 3px solid var(--purple);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.83rem;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+  .notice strong { color: var(--purple); }
+
+  /* ── DIVIDER ── */
+  .divider { border: none; border-top: 1px solid rgba(212,160,23,0.18); margin: 28px 0; }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed;
+    bottom: 32px; right: 32px;
+    background: var(--dark);
+    color: var(--gold-light);
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.25);
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 1000;
+    border-left: 3px solid var(--gold);
+  }
+  #toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    main { padding: 24px 20px; }
+    .header-inner { padding: 20px; }
+    nav { padding: 0 20px; overflow-x: auto; }
+    .stats-row { grid-template-columns: repeat(3, 1fr); }
+    .expeditions-row, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .bitacora-phases { flex-wrap: wrap; }
+  }
+
+  /* ── SCROLL ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: rgba(212,160,23,0.35); border-radius: 3px; }
+
+  /* ── USER CARD ── */
+  .user-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--amber));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.85rem; color: var(--dark);
+    flex-shrink: 0;
+  }
+  .user-info { flex: 1; }
+  .user-name { font-weight: 600; font-size: 0.88rem; }
+  .user-role { font-size: 0.73rem; color: var(--muted); }
+  .user-row { display: flex; align-items: center; gap: 10px; }
+
+  .completion-ring {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: conic-gradient(var(--gold) calc(var(--pct)*1%), rgba(212,160,23,0.12) 0);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .completion-ring::after {
+    content: attr(data-pct)'%';
+    position: absolute;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .completion-ring-wrap { display: flex; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-stripe"></div>
+  <div class="header-inner">
+    <div class="logo-camp">🏕️</div>
+    <div class="header-text">
+      <h1>Campamento de Innovación</h1>
+      <p>Living Lab UNIMINUTO · Sistema de Registro y Bitácora Digital</p>
+    </div>
+    <div class="enoll-badge">
+      <span class="badge-pill">ENoLL Aligned</span>
+      <span class="badge-pill gold">Design Thinking</span>
+    </div>
+  </div>
+</header>
+
+<nav id="mainNav">
+  <button class="active" onclick="showSection('dashboard')">📊 Dashboard</button>
+  <button onclick="showSection('registro')">📋 Registro de Usuarios</button>
+  <button onclick="showSection('bitacora')">📓 Bitácora Digital</button>
+  <button onclick="showSection('seguimiento')">🗺️ Seguimiento Expediciones</button>
+  <button onclick="showSection('productos')">💡 Productos de Innovación</button>
+  <button onclick="showSection('metodologia')">🧭 Marco Metodológico</button>
+</nav>
+
+<main>
+
+<!-- ═══════════════════════════════════════════════════
+     SECCIÓN 1: DASHBOARD
+═══════════════════════════════════════════════════ -->
+<section id="dashboard" class="section active">
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num" id="statTotal">24</div>
+      <div class="stat-label">Campistas Activos</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="statEmpatia">8</div>
+      <div class="stat-label">En Empatía</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">6</div>
+      <div class="stat-label">En Ideación</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">7</div>
+      <div class="stat-label">En Prototipado</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">3</div>
+      <div class="stat-label">En Implementación</div>
+    </div>
+  </div>
+
+  <div class="expeditions-row">
+    <div class="exp-col active" onclick="showSection('bitacora'); setPhase(0)">
+      <div class="exp-icon">🧭</div>
+      <div class="exp-num">N.1</div>
+      <div class="exp-name">Expedición Empatía</div>
+      <div class="exp-territory">Territorio Empatía · ENoLL: Co-Design</div>
+      <div class="progress-mini"><div class="progress-fill" style="width:100%"></div></div>
+      <div class="exp-count">8 campistas · Mapas + Insights</div>
+    </div>
+    <div class="exp-col" onclick="showSection('bitacora'); setPhase(1)">
+      <div class="exp-icon">🪧</div>
+      <div class="exp-num">N.2</div>
+      <div class="exp-name">Expedición Ideación</div>
+      <div class="exp-territory">Territorio Ideación · ENoLL: User Engagement</div>
+      <div class="progress-mini"><div class="progress-fill" style="width:65%"></div></div>
+      <div class="exp-count">6 campistas · 120+ ideas</div>
+    </div>
+    <div class="exp-col" onclick="showSection('bitacora'); setPhase(2)">
+      <div class="exp-icon">🔥</div>
+      <div class="exp-num">N.3</div>
+      <div class="exp-name">Expedición Prototipado</div>
+      <div class="exp-territory">Territorio Prototipado · ENoLL: Experimentation</div>
+      <div class="progress-mini"><div class="progress-fill" style="width:40%"></div></div>
+      <div class="exp-count">7 campistas · Prototipos MVP</div>
+    </div>
+    <div class="exp-col" onclick="showSection('bitacora'); setPhase(3)">
+      <div class="exp-icon">⛰️</div>
+      <div class="exp-num">N.4</div>
+      <div class="exp-name">Expedición Implementación</div>
+      <div class="exp-territory">Territorio Impl. · ENoLL: Evaluation</div>
+      <div class="progress-mini"><div class="progress-fill" style="width:15%"></div></div>
+      <div class="exp-count">3 campistas · Planes viables</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon gold">📝</div>
+        <div>
+          <div class="card-title">Actividad Reciente — Bitácoras</div>
+          <div class="card-sub">Últimas entradas registradas por campistas</div>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">Hoy, 10:32 AM · Empatía</div>
+          <div class="timeline-text"><strong>María López</strong> · Completó mapa de empatía de usuarios del área de Bienestar. Identificó 3 pain points críticos relacionados con comunicación interna.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">Hoy, 9:15 AM · Ideación</div>
+          <div class="timeline-text"><strong>Carlos Ruiz</strong> · Sesión de Crazy 8s generó 24 ideas. Seleccionó "App de notificaciones inteligentes" como solución más prometedora para enmarcar el desafío.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">Ayer, 3:45 PM · Prototipado</div>
+          <div class="timeline-text"><strong>Ana Torres</strong> · Prototipo de baja fidelidad testeado con 5 usuarios reales. Feedback: rediseñar flujo de onboarding. Iteración 2 en curso.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">Ayer, 11:00 AM · Implementación</div>
+          <div class="timeline-text"><strong>Jorge Méndez</strong> · Definió indicadores de impacto: NPS >70, reducción 30% tiempo proceso, adopción 80% en 3 meses.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon purple">🌐</div>
+        <div>
+          <div class="card-title">Alineación ENoLL — Living Lab</div>
+          <div class="card-sub">Dimensiones del modelo metodológico activas</div>
+        </div>
+      </div>
+      <div class="notice">
+        <strong>ENoLL</strong> — European Network of Living Labs: El proceso está diseñado bajo las dimensiones de <strong>Co-Creation, Exploration, Experimentation y Evaluation</strong>, garantizando trazabilidad sistémica de cada usuario.
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:4px;"><span style="font-weight:600;">Co-Creation (Empatía + Ideación)</span><span style="color:var(--gold)">58%</span></div>
+          <div style="background:rgba(212,160,23,0.12); height:6px; border-radius:3px;"><div style="width:58%; height:100%; background:var(--gold); border-radius:3px;"></div></div>
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:4px;"><span style="font-weight:600;">Exploration (Investigación contextual)</span><span style="color:var(--amber)">72%</span></div>
+          <div style="background:rgba(212,160,23,0.12); height:6px; border-radius:3px;"><div style="width:72%; height:100%; background:var(--amber); border-radius:3px;"></div></div>
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:4px;"><span style="font-weight:600;">Experimentation (Prototipado + Testing)</span><span style="color:var(--purple)">41%</span></div>
+          <div style="background:rgba(107,31,168,0.1); height:6px; border-radius:3px;"><div style="width:41%; height:100%; background:var(--purple); border-radius:3px;"></div></div>
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:4px;"><span style="font-weight:600;">Evaluation (Métricas de impacto)</span><span style="color:#107040">18%</span></div>
+          <div style="background:rgba(26,180,80,0.1); height:6px; border-radius:3px;"><div style="width:18%; height:100%; background:#1AB450; border-radius:3px;"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SECCIÓN 2: REGISTRO DE USUARIOS
+═══════════════════════════════════════════════════ -->
+<section id="registro" class="section">
+  <div class="section-title">Registro de Campistas</div>
+  <div class="section-sub">Inscripción de participantes al Campamento de Innovación UNIMINUTO</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon gold">➕</div>
+        <div>
+          <div class="card-title">Nuevo Registro</div>
+          <div class="card-sub">Complete los datos del participante</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Nombre completo *</label>
+        <input type="text" id="regNombre" placeholder="Ej: María Alejandra López Gómez">
+      </div>
+      <div class="grid-2" style="gap:12px;">
+        <div class="form-group">
+          <label>Número de identificación *</label>
+          <input type="text" id="regId" placeholder="CC / CE">
+        </div>
+        <div class="form-group">
+          <label>Correo institucional *</label>
+          <input type="email" id="regCorreo" placeholder="usuario@uniminuto.edu">
+        </div>
+      </div>
+      <div class="grid-2" style="gap:12px;">
+        <div class="form-group">
+          <label>Unidad / Dependencia *</label>
+          <input type="text" id="regUnidad" placeholder="Ej: Vicerrectoría Académica">
+        </div>
+        <div class="form-group">
+          <label>Cargo *</label>
+          <input type="text" id="regCargo" placeholder="Ej: Coordinador de Innovación">
+        </div>
+      </div>
+      <div class="grid-2" style="gap:12px;">
+        <div class="form-group">
+          <label>Rol en el Living Lab (ENoLL)</label>
+          <select id="regRolEnoll">
+            <option value="">Seleccione...</option>
+            <option>Analista Contextual (Empatía)</option>
+            <option>Visionario(a) Estratégico(a) (Descubrimiento)</option>
+            <option>Pensador(a) Computacional (Inspiración)</option>
+            <option>Diseñador(a) de Experiencias (Diseño)</option>
+            <option>Ciudadano(a) Global (Validación)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Expedición de inicio</label>
+          <select id="regExpedicion">
+            <option value="empatia">N.1 — Territorio Empatía</option>
+            <option value="ideacion">N.2 — Territorio Ideación</option>
+            <option value="prototipado">N.3 — Territorio Prototipado</option>
+            <option value="implementacion">N.4 — Territorio Implementación</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Desafío de innovación inicial (breve descripción)</label>
+        <textarea id="regDesafio" placeholder="Describa brevemente el reto o problema de su unidad que desea abordar durante el campamento..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Consentimiento de sistematización</label>
+        <div style="display:flex; align-items:flex-start; gap:10px; background:var(--cream); padding:12px; border-radius:8px; border:1px solid rgba(212,160,23,0.2);">
+          <input type="checkbox" id="regConsent" style="width:auto; margin-top:2px;">
+          <label for="regConsent" style="text-transform:none; letter-spacing:0; font-size:0.82rem; color:var(--muted); font-weight:400;">Autorizo el registro y sistematización de mi proceso de innovación en el Living Lab UNIMINUTO, conforme a los lineamientos ENoLL y la política de datos institucional.</label>
+        </div>
+      </div>
+      <button class="btn btn-gold" onclick="registrarUsuario()">✔ Registrar Campista</button>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon amber">👥</div>
+        <div>
+          <div class="card-title">Campistas Registrados</div>
+          <div class="card-sub">Lista de participantes activos</div>
+        </div>
+      </div>
+      <div id="listaUsuarios">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SECCIÓN 3: BITÁCORA DIGITAL
+═══════════════════════════════════════════════════ -->
+<section id="bitacora" class="section">
+  <div class="section-title">Bitácora Digital del Campista</div>
+  <div class="section-sub">Registro reflexivo del tránsito por cada fase del modelo metodológico ENoLL · Design Thinking</div>
+
+  <div class="form-group" style="max-width:320px;">
+    <label>Seleccione su usuario</label>
+    <select id="bitacoraUsuario">
+      <option value="">— Seleccione campista —</option>
+      <option>María López — Bienestar Universitario</option>
+      <option>Carlos Ruiz — TI e Innovación</option>
+      <option>Ana Torres — Gestión Humana</option>
+      <option>Jorge Méndez — Planeación</option>
+    </select>
+  </div>
+
+  <div class="bitacora-phases" id="phaseTabs">
+    <div class="phase-tab active" onclick="setPhase(0)" id="ptab0">
+      <div class="phase-tab-icon">🧭</div>
+      <div class="phase-tab-name">Empatía</div>
+      <div class="phase-tab-enoll">ENoLL: Co-Design</div>
+    </div>
+    <div class="phase-tab" onclick="setPhase(1)" id="ptab1">
+      <div class="phase-tab-icon">💡</div>
+      <div class="phase-tab-name">Ideación</div>
+      <div class="phase-tab-enoll">ENoLL: Exploration</div>
+    </div>
+    <div class="phase-tab" onclick="setPhase(2)" id="ptab2">
+      <div class="phase-tab-icon">🔧</div>
+      <div class="phase-tab-name">Prototipado</div>
+      <div class="phase-tab-enoll">ENoLL: Experimentation</div>
+    </div>
+    <div class="phase-tab" onclick="setPhase(3)" id="ptab3">
+      <div class="phase-tab-icon">🚀</div>
+      <div class="phase-tab-name">Implementación</div>
+      <div class="phase-tab-enoll">ENoLL: Evaluation</div>
+    </div>
+  </div>
+
+  <div class="bitacora-form" id="bitacoraForm">
+    <!-- JS renders content per phase -->
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SECCIÓN 4: SEGUIMIENTO EXPEDICIONES
+═══════════════════════════════════════════════════ -->
+<section id="seguimiento" class="section">
+  <div class="section-title">Seguimiento de Expediciones</div>
+  <div class="section-sub">Estado de avance de todos los campistas por fase del Design Thinking</div>
+
+  <div class="card" style="margin-bottom:24px;">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Campista</th>
+            <th>Unidad</th>
+            <th>Rol ENoLL</th>
+            <th>Fase Actual</th>
+            <th>Avance Bitácora</th>
+            <th>Desafío de Innovación</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="user-row"><div class="user-avatar">ML</div><div class="user-info"><div class="user-name">María López</div><div class="user-role">Coordinadora</div></div></div></td>
+            <td>Bienestar Universitario</td>
+            <td>Analista Contextual</td>
+            <td><span class="phase-pill pill-empatia">Empatía</span></td>
+            <td><div class="completion-ring-wrap"><div class="completion-ring" style="--pct:75" data-pct="75"></div></div></td>
+            <td>Sistema de seguimiento emocional estudiantil</td>
+            <td><button class="btn btn-outline btn-sm" onclick="showSection('bitacora')">Ver Bitácora</button></td>
+          </tr>
+          <tr>
+            <td><div class="user-row"><div class="user-avatar">CR</div><div class="user-info"><div class="user-name">Carlos Ruiz</div><div class="user-role">Analista TI</div></div></div></td>
+            <td>TI e Innovación</td>
+            <td>Pensador Computacional</td>
+            <td><span class="phase-pill pill-ideacion">Ideación</span></td>
+            <td><div class="completion-ring-wrap"><div class="completion-ring" style="--pct:60" data-pct="60"></div></div></td>
+            <td>App de notificaciones inteligentes para docentes</td>
+            <td><button class="btn btn-outline btn-sm" onclick="showSection('bitacora')">Ver Bitácora</button></td>
+          </tr>
+          <tr>
+            <td><div class="user-row"><div class="user-avatar">AT</div><div class="user-info"><div class="user-name">Ana Torres</div><div class="user-role">Gestión Humana</div></div></div></td>
+            <td>Gestión Humana</td>
+            <td>Diseñadora Experiencias</td>
+            <td><span class="phase-pill pill-prototipado">Prototipado</span></td>
+            <td><div class="completion-ring-wrap"><div class="completion-ring" style="--pct:45" data-pct="45"></div></div></td>
+            <td>Plataforma de onboarding digital para nuevos docentes</td>
+            <td><button class="btn btn-outline btn-sm" onclick="showSection('bitacora')">Ver Bitácora</button></td>
+          </tr>
+          <tr>
+            <td><div class="user-row"><div class="user-avatar">JM</div><div class="user-info"><div class="user-name">Jorge Méndez</div><div class="user-role">Profesional</div></div></div></td>
+            <td>Planeación Estratégica</td>
+            <td>Visionario Estratégico</td>
+            <td><span class="phase-pill pill-implementacion">Implementación</span></td>
+            <td><div class="completion-ring-wrap"><div class="completion-ring" style="--pct:90" data-pct="90"></div></div></td>
+            <td>Dashboard de métricas de impacto académico</td>
+            <td><button class="btn btn-outline btn-sm" onclick="showSection('bitacora')">Ver Bitácora</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SECCIÓN 5: PRODUCTOS DE INNOVACIÓN
+═══════════════════════════════════════════════════ -->
+<section id="productos" class="section">
+  <div class="section-title">Productos de Innovación</div>
+  <div class="section-sub">Registro de entregables y valor agregado generado por cada campista para su unidad</div>
+
+  <div class="card" style="margin-bottom:24px;">
+    <div class="card-header">
+      <div class="card-icon gold">💡</div>
+      <div><div class="card-title">Registrar Producto de Innovación</div></div>
+    </div>
+    <div class="grid-2" style="gap:16px;">
+      <div class="form-group">
+        <label>Campista</label>
+        <select><option>Jorge Méndez — Planeación</option><option>María López — Bienestar</option></select>
+      </div>
+      <div class="form-group">
+        <label>Tipo de producto</label>
+        <select>
+          <option>Prototipo digital (App/Web)</option>
+          <option>Proceso rediseñado</option>
+          <option>Política / Protocolo</option>
+          <option>Servicio nuevo</option>
+          <option>Herramienta / Plantilla</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Nombre del producto</label>
+        <input type="text" placeholder="Ej: Dashboard de métricas académicas v1.0">
+      </div>
+      <div class="form-group">
+        <label>Unidad beneficiada</label>
+        <input type="text" placeholder="Ej: Vicerrectoría Académica">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Valor agregado para la unidad (descripción)</label>
+      <textarea placeholder="Describa cómo este producto mejora procesos, resuelve problemas o crea valor para su unidad institucional..."></textarea>
+    </div>
+    <div class="grid-3" style="gap:12px;">
+      <div class="form-group">
+        <label>Indicador de éxito 1</label>
+        <input type="text" placeholder="Ej: NPS > 70">
+      </div>
+      <div class="form-group">
+        <label>Indicador de éxito 2</label>
+        <input type="text" placeholder="Ej: Adopción 80% en 3 meses">
+      </div>
+      <div class="form-group">
+        <label>Indicador de éxito 3</label>
+        <input type="text" placeholder="Ej: Reducción 30% tiempo proceso">
+      </div>
+    </div>
+    <button class="btn btn-gold">💾 Registrar Producto</button>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header"><div class="card-icon amber">🏆</div><div><div class="card-title">Dashboard de Métricas Académicas</div><div class="card-sub">Jorge Méndez · Planeación Estratégica · Implementación</div></div></div>
+      <p style="font-size:0.84rem; color:var(--muted); line-height:1.6; margin-bottom:14px;">Sistema de visualización en tiempo real de indicadores académicos. Reduce tiempo de reporte de 5 días a 2 horas. Piloto con 3 decanaturas.</p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <span class="phase-pill pill-implementacion">Listo para escalar</span>
+        <span class="enoll-tag">ENoLL: Evaluation</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-icon purple">📱</div><div><div class="card-title">App Notificaciones Inteligentes</div><div class="card-sub">Carlos Ruiz · TI e Innovación · Ideación</div></div></div>
+      <p style="font-size:0.84rem; color:var(--muted); line-height:1.6; margin-bottom:14px;">Solución de comunicación adaptativa para docentes. Prioriza notificaciones por contexto y disponibilidad. En fase de prototipado.</p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <span class="phase-pill pill-ideacion">En desarrollo</span>
+        <span class="enoll-tag">ENoLL: Exploration</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SECCIÓN 6: MARCO METODOLÓGICO
+═══════════════════════════════════════════════════ -->
+<section id="metodologia" class="section">
+  <div class="section-title">Marco Metodológico</div>
+  <div class="section-sub">Estructura ENoLL · Living Lab UNIMINUTO · Design Thinking</div>
+
+  <div class="notice">
+    <strong>Alineación ENoLL:</strong> El Campamento de Innovación se articula con las cuatro dimensiones del modelo European Network of Living Labs: <strong>Co-Creation · Exploration · Experimentation · Evaluation</strong>, garantizando sistematización rigurosa y transferible de cada experiencia de innovación.
+  </div>
+
+  <div class="grid-2" style="margin-bottom:24px;">
+    <div class="card">
+      <div class="card-header"><div class="card-icon gold">🗺️</div><div><div class="card-title">Expediciones y Fases ENoLL</div></div></div>
+      <div class="accordion open" onclick="toggleAcc(this)">
+        <div class="accordion-head">🧭 Expedición N.1 — Territorio Empatía <span class="acc-arrow">▼</span></div>
+        <div class="accordion-body">
+          <div class="enoll-indicator"><span class="enoll-tag">Co-Design</span><span class="enoll-tag">User Research</span><span class="enoll-tag">Mapeo de Necesidad</span></div>
+          <strong>Entregables:</strong> Mapa de empatía · Journey map · Persona · HMW (How Might We) · Insight revelador · Definición del reto.<br><br>
+          <strong>Bitácora registra:</strong> Observaciones de campo, entrevistas realizadas, hallazgos clave, reflexión sobre el usuario.
+        </div>
+      </div>
+      <div class="accordion" onclick="toggleAcc(this)">
+        <div class="accordion-head">🪧 Expedición N.2 — Territorio Ideación <span class="acc-arrow">▼</span></div>
+        <div class="accordion-body">
+          <div class="enoll-indicator"><span class="enoll-tag">Exploration</span><span class="enoll-tag">User Engagement</span><span class="enoll-tag">Co-Creation</span></div>
+          <strong>Entregables:</strong> Lluvia de ideas (100+) · Matriz de selección · Desafío enmarcado · Inspiración de benchmarks · Concepto seleccionado.<br><br>
+          <strong>Bitácora registra:</strong> Ideas generadas, criterios de selección, solución elegida, aprendizajes del proceso creativo.
+        </div>
+      </div>
+      <div class="accordion" onclick="toggleAcc(this)">
+        <div class="accordion-head">🔥 Expedición N.3 — Territorio Prototipado <span class="acc-arrow">▼</span></div>
+        <div class="accordion-body">
+          <div class="enoll-indicator"><span class="enoll-tag">Experimentation</span><span class="enoll-tag">Testing</span><span class="enoll-tag">Iteration</span></div>
+          <strong>Entregables:</strong> Prototipo baja fidelidad · Guion de testing · Feedback de usuarios reales · Iteraciones documentadas · MVP refinado.<br><br>
+          <strong>Bitácora registra:</strong> Versiones del prototipo, sesiones de testing, cambios realizados, evidencia basada en datos.
+        </div>
+      </div>
+      <div class="accordion" onclick="toggleAcc(this)">
+        <div class="accordion-head">⛰️ Expedición N.4 — Territorio Implementación <span class="acc-arrow">▼</span></div>
+        <div class="accordion-body">
+          <div class="enoll-indicator"><span class="enoll-tag">Evaluation</span><span class="enoll-tag">Despliegue Innovación</span><span class="enoll-tag">Impact Metrics</span></div>
+          <strong>Entregables:</strong> Plan de implementación · Pitch de presentación · KPIs e indicadores de impacto · Narrativa del proyecto · Hoja de ruta.<br><br>
+          <strong>Bitácora registra:</strong> Plan de acción, métricas definidas, reflexión final, valor generado para la unidad.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon purple">🌐</div><div><div class="card-title">Roles ENoLL en el Campamento</div></div></div>
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div style="padding:14px; background:rgba(212,160,23,0.06); border-radius:8px; border-left:3px solid var(--gold);">
+          <div style="font-weight:700; font-size:0.85rem; margin-bottom:4px;">🔍 Analista Contextual</div>
+          <div style="font-size:0.8rem; color:var(--muted);">Mapeo de necesidad · Empatía profunda · Investigación con usuarios reales de la unidad</div>
+        </div>
+        <div style="padding:14px; background:rgba(107,31,168,0.06); border-radius:8px; border-left:3px solid var(--purple);">
+          <div style="font-weight:700; font-size:0.85rem; margin-bottom:4px;">🔭 Visionario(a) Estratégico(a)</div>
+          <div style="font-size:0.8rem; color:var(--muted);">Descubrimiento de oportunidades · Visión sistémica · Benchmark de soluciones existentes</div>
+        </div>
+        <div style="padding:14px; background:rgba(232,135,26,0.08); border-radius:8px; border-left:3px solid var(--amber);">
+          <div style="font-weight:700; font-size:0.85rem; margin-bottom:4px;">⚡ Pensador(a) Computacional</div>
+          <div style="font-size:0.8rem; color:var(--muted);">Inspiración · Generación masiva de ideas · Conexión con tecnología y tendencias</div>
+        </div>
+        <div style="padding:14px; background:rgba(107,31,168,0.06); border-radius:8px; border-left:3px solid var(--purple-mid);">
+          <div style="font-weight:700; font-size:0.85rem; margin-bottom:4px;">🎨 Diseñador(a) de Experiencias</div>
+          <div style="font-size:0.8rem; color:var(--muted);">Diseño centrado en el humano · Prototipado · Testing con usuarios</div>
+        </div>
+        <div style="padding:14px; background:rgba(26,180,80,0.07); border-radius:8px; border-left:3px solid #1AB450;">
+          <div style="font-weight:700; font-size:0.85rem; margin-bottom:4px;">🌍 Ciudadano(a) Global</div>
+          <div style="font-size:0.8rem; color:var(--muted);">Validación · Evaluación de impacto · Despliegue e implementación sostenible</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div id="toast">✅ Registro guardado exitosamente</div>
+
+<script>
+// ── NAVIGATION ──
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach((b, i) => {
+    const ids = ['dashboard','registro','bitacora','seguimiento','productos','metodologia'];
+    b.classList.toggle('active', ids[i] === id);
+  });
+}
+
+// ── BITÁCORA PHASES ──
+const phaseData = [
+  {
+    name: 'Empatía', icon: '🧭',
+    enoll: ['Co-Design', 'User Research', 'Mapeo de Necesidad'],
+    desc: 'En esta fase comprenderás profundamente a los usuarios de tu unidad. Realizarás observaciones, entrevistas y construirás herramientas de empatía para identificar sus verdaderas necesidades e insights.',
+    fields: [
+      { label: 'Técnicas de empatía utilizadas', type: 'checks', options: ['Entrevistas en profundidad', 'Observación etnográfica', 'Mapa de empatía', 'Journey map', 'Persona / User Story', 'Sondas culturales'] },
+      { label: '¿Con quiénes realizaste las entrevistas/observaciones? (roles, perfiles)', type: 'textarea', ph: 'Ej: 3 estudiantes de primer semestre, 2 docentes del área, 1 administrativo...' },
+      { label: 'Hallazgos clave e insights reveladores', type: 'textarea', ph: 'Describe los descubrimientos más importantes sobre las necesidades reales de tus usuarios...' },
+      { label: 'Definición del reto de innovación (HMW - How Might We)', type: 'textarea', ph: '¿Cómo podríamos... [descripción del desafío centrado en el usuario]?' },
+      { label: 'Reflexión: ¿Qué te sorprendió del proceso de empatía?', type: 'textarea', ph: 'Reflexión personal sobre aprendizajes inesperados...' },
+      { label: 'Evidencias adjuntas (fotos, grabaciones, documentos)', type: 'text', ph: 'Enlace a Google Drive, Padlet, u otras herramientas compartidas...' },
+    ]
+  },
+  {
+    name: 'Ideación', icon: '💡',
+    enoll: ['Exploration', 'User Engagement', 'Co-Creation'],
+    desc: 'Con el reto claro, explorarás cientos de posibilidades. Usarás técnicas de ideación estructurada, te inspirarás en expertos y distintos escenarios, para finalmente seleccionar las soluciones más prometedoras.',
+    fields: [
+      { label: 'Técnicas de ideación aplicadas', type: 'checks', options: ['Brainstorming', 'Crazy 8s', 'SCAMPER', 'Analogías e inspiración', 'Votación silenciosa', 'Matriz de selección', 'Benchmarking'] },
+      { label: 'Cantidad de ideas generadas', type: 'text', ph: 'Ej: 45 ideas en sesión grupal' },
+      { label: 'Top 3 ideas seleccionadas y criterios de selección', type: 'textarea', ph: 'Describe las ideas finalistas y por qué las elegiste...' },
+      { label: 'Concepto ganador: descripción de la solución', type: 'textarea', ph: 'Describe detalladamente la solución elegida: qué es, cómo funciona, a quién beneficia...' },
+      { label: 'Fuentes de inspiración (benchmarks, expertos, escenarios)', type: 'textarea', ph: 'Personas, casos, contextos que inspiraron tu proceso creativo...' },
+      { label: 'Desafío enmarcado (statement final)', type: 'textarea', ph: 'Enunciado definitivo del desafío a resolver con la solución elegida...' },
+    ]
+  },
+  {
+    name: 'Prototipado', icon: '🔧',
+    enoll: ['Experimentation', 'Testing', 'Iteration'],
+    desc: 'Materializarás tus ideas en prototipos tangibles, establecerás ciclos de retroalimentación con usuarios reales y refinarás tus conceptos basados en evidencia concreta.',
+    fields: [
+      { label: 'Tipo(s) de prototipo(s) creado(s)', type: 'checks', options: ['Boceto en papel', 'Wireframe digital', 'Maqueta física', 'Prototipo clickeable (Figma/Canva)', 'Storyboard', 'Juego de rol (role-playing)', 'MVP funcional'] },
+      { label: 'Descripción del prototipo v1.0', type: 'textarea', ph: 'Describe qué prototipaste, con qué materiales/herramientas, y qué quería probar...' },
+      { label: 'Sesiones de testing con usuarios reales', type: 'textarea', ph: 'Cuántas personas, qué perfiles, cómo fue la sesión, qué preguntas se hicieron...' },
+      { label: 'Feedback recibido (citas textuales de usuarios)', type: 'textarea', ph: '"El usuario dijo que..."  /  "Lo que más les gustó fue..." /  "Lo que cambiarían es..."' },
+      { label: 'Cambios realizados en las iteraciones (v2, v3...)', type: 'textarea', ph: 'Documenta cada iteración y qué cambió respecto a la versión anterior...' },
+      { label: 'Estado actual del prototipo y próximos pasos', type: 'textarea', ph: '¿En qué versión estás? ¿Qué queda por refinar antes de implementar?' },
+    ]
+  },
+  {
+    name: 'Implementación', icon: '🚀',
+    enoll: ['Evaluation', 'Despliegue Innovación', 'Impact Metrics'],
+    desc: 'Desarrollarás planes de implementación viables, crearás narrativas convincentes para comunicar tu proyecto y establecerás indicadores de éxito y métricas de impacto para tu unidad.',
+    fields: [
+      { label: 'Plan de implementación', type: 'textarea', ph: 'Fases, responsables, recursos necesarios, cronograma de implementación en la unidad...' },
+      { label: 'Indicadores de éxito (KPIs)', type: 'textarea', ph: 'Ej: NPS > 70, reducción 30% tiempo de proceso, adopción 80% en 3 meses...' },
+      { label: 'Narrativa del proyecto (pitch en 3 líneas)', type: 'textarea', ph: 'Para [usuario], que tiene [problema], nuestro [producto/servicio] es [categoría] que [beneficio clave], a diferencia de [alternativa actual]...' },
+      { label: 'Valor agregado para la unidad institucional', type: 'textarea', ph: 'Describe concretamente cómo este proyecto mejora, transforma o innova en tu unidad...' },
+      { label: 'Barreras identificadas y estrategias para superarlas', type: 'textarea', ph: 'Obstáculos potenciales (institucionales, culturales, de recursos) y cómo los abordarás...' },
+      { label: 'Reflexión final del Campamento', type: 'textarea', ph: '¿Cuál fue tu mayor aprendizaje? ¿Cómo cambió tu forma de resolver problemas? ¿Qué le dirías a la próxima generación de campistas?' },
+    ]
+  }
+];
+
+let currentPhase = 0;
+
+function setPhase(idx) {
+  currentPhase = idx;
+  document.querySelectorAll('.phase-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+  renderBitacoraForm();
+}
+
+function renderBitacoraForm() {
+  const p = phaseData[currentPhase];
+  let html = `
+    <div class="phase-desc-box">
+      <h3>${p.icon} Expedición N.${currentPhase+1} — Territorio ${p.name} <span style="font-size:0.75rem; font-weight:400; color:var(--muted);">(${p.name.toUpperCase()})</span></h3>
+      <p>${p.desc}</p>
+    </div>
+    <div class="enoll-indicator">
+      ${p.enoll.map(t => `<span class="enoll-tag">${t}</span>`).join('')}
+    </div>
+  `;
+  p.fields.forEach((f, i) => {
+    html += `<div class="form-group">`;
+    if (f.type === 'checks') {
+      html += `<label>${f.label}</label><div style="display:flex; flex-wrap:wrap; gap:10px;">`;
+      f.options.forEach(o => {
+        html += `<label style="display:flex; align-items:center; gap:6px; text-transform:none; letter-spacing:0; font-weight:400; font-size:0.83rem; cursor:pointer; background:var(--cream); padding:7px 12px; border-radius:6px; border:1px solid rgba(212,160,23,0.2);">
+          <input type="checkbox" style="width:auto;"> ${o}</label>`;
+      });
+      html += `</div>`;
+    } else if (f.type === 'textarea') {
+      html += `<label>${f.label}</label><textarea placeholder="${f.ph}"></textarea>`;
+    } else {
+      html += `<label>${f.label}</label><input type="text" placeholder="${f.ph}">`;
+    }
+    html += `</div>`;
+  });
+
+  html += `
+    <hr class="divider">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div>
+        <div style="font-size:0.78rem; color:var(--muted); font-family:'Space Mono',monospace;">Fase ${currentPhase+1}/4 · ENoLL: ${p.enoll[0]}</div>
+        <div style="font-size:0.75rem; color:var(--muted); margin-top:2px;">Fecha de registro automática al guardar</div>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button class="btn btn-outline" onclick="showToast('📋 Borrador guardado')">Guardar borrador</button>
+        <button class="btn btn-gold" onclick="showToast('✅ Bitácora de ${p.name} enviada y sistematizada')">✔ Enviar Bitácora ${p.name}</button>
+        ${currentPhase < 3 ? `<button class="btn btn-purple" onclick="setPhase(${currentPhase+1})">Siguiente expedición →</button>` : `<button class="btn btn-purple" onclick="showSection('productos')">Ver producto final 🏆</button>`}
+      </div>
+    </div>
+  `;
+  document.getElementById('bitacoraForm').innerHTML = html;
+}
+
+// ── ACCORDION ──
+function toggleAcc(el) {
+  el.classList.toggle('open');
+  event.stopPropagation();
+}
+
+// ── REGISTRO DE USUARIOS ──
+const usuarios = [
+  { nombre: 'María López', unidad: 'Bienestar Universitario', cargo: 'Coordinadora', rol: 'Analista Contextual', fase: 'Empatía' },
+  { nombre: 'Carlos Ruiz', unidad: 'TI e Innovación', cargo: 'Analista', rol: 'Pensador Computacional', fase: 'Ideación' },
+  { nombre: 'Ana Torres', unidad: 'Gestión Humana', cargo: 'Profesional', rol: 'Diseñadora Experiencias', fase: 'Prototipado' },
+  { nombre: 'Jorge Méndez', unidad: 'Planeación', cargo: 'Asesor', rol: 'Visionario Estratégico', fase: 'Implementación' },
+];
+
+function renderUsuarios() {
+  const cont = document.getElementById('listaUsuarios');
+  if (!cont) return;
+  cont.innerHTML = usuarios.map((u, i) => {
+    const initials = u.nombre.split(' ').map(n=>n[0]).slice(0,2).join('');
+    const phaseClass = { 'Empatía':'pill-empatia', 'Ideación':'pill-ideacion', 'Prototipado':'pill-prototipado', 'Implementación':'pill-implementacion' }[u.fase];
+    return `<div style="display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid rgba(212,160,23,0.1);">
+      <div class="user-avatar">${initials}</div>
+      <div style="flex:1;">
+        <div style="font-weight:600; font-size:0.87rem;">${u.nombre}</div>
+        <div style="font-size:0.75rem; color:var(--muted);">${u.cargo} · ${u.unidad}</div>
+        <div style="font-size:0.72rem; color:var(--muted); margin-top:2px; font-family:'Space Mono',monospace;">${u.rol}</div>
+      </div>
+      <span class="phase-pill ${phaseClass}">${u.fase}</span>
+    </div>`;
+  }).join('');
+}
+
+function registrarUsuario() {
+  const nombre = document.getElementById('regNombre').value.trim();
+  const consent = document.getElementById('regConsent').checked;
+  if (!nombre) { showToast('⚠ Por favor ingrese el nombre completo'); return; }
+  if (!consent) { showToast('⚠ Debe aceptar el consentimiento'); return; }
+  showToast(`✅ ${nombre} registrado como campista`);
+  document.getElementById('regNombre').value = '';
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ── INIT ──
+renderUsuarios();
+renderBitacoraForm();
+</script>
+</body>
+</html>
